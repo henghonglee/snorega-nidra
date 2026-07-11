@@ -1,0 +1,75 @@
+name: SnoregaNidra
+options:
+  bundleIdPrefix: com.henghonglee
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+packages:
+  SnoregaNidraKit:
+    path: ..
+targets:
+  SnoregaNidra:
+    type: application
+    platform: iOS
+    sources: [SnoregaNidra]
+    dependencies:
+      - package: SnoregaNidraKit
+        product: SnoregaNidraKit
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: com.henghonglee.snorega-nidra
+        MARKETING_VERSION: "1.0"
+        CURRENT_PROJECT_VERSION: "1"
+        SWIFT_VERSION: "6.0"
+        TARGETED_DEVICE_FAMILY: "1"
+        INFOPLIST_KEY_UILaunchScreen_Generation: YES
+        CODE_SIGN_IDENTITY: "Apple Development"
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
+    info:
+      path: SnoregaNidra/Info.plist
+      properties:
+        CFBundleDisplayName: Snorega Nidra
+        UILaunchScreen: {}
+        UISupportedInterfaceOrientations: [UIInterfaceOrientationPortrait]
+        NSMicrophoneUsageDescription: >-
+          Snorega Nidra listens while you sleep to detect breathing, snoring,
+          and sleep depth. Audio is analyzed on your device and never stored
+          or uploaded.
+        NSMotionUsageDescription: >-
+          Motion sensing detects when you fall asleep and how restful your
+          night is.
+        NSHealthShareUsageDescription: >-
+          Snorega Nidra reads nothing from Health; access is requested only to
+          confirm export permissions.
+        NSHealthUpdateUsageDescription: >-
+          Saves your night's sleep stages to Apple Health when you wake.
+        UIBackgroundModes: [audio]
+        UIApplicationSceneManifest:
+          UIApplicationSupportsMultipleScenes: false
+    entitlements:
+      path: SnoregaNidra/SnoregaNidra.entitlements
+      properties:
+        com.apple.developer.healthkit: true
+  SnoregaNidraUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    sources: [SnoregaNidraUITests]
+    dependencies:
+      - target: SnoregaNidra
+    settings:
+      base:
+        SWIFT_VERSION: "6.0"
+        CODE_SIGNING_REQUIRED: NO
+        CODE_SIGNING_ALLOWED: NO
+schemes:
+  SnoregaNidra:
+    build:
+      targets:
+        SnoregaNidra: all
+        SnoregaNidraUITests: [test]
+    run:
+      config: Debug
+    test:
+      config: Debug
+      targets: [SnoregaNidraUITests]
