@@ -93,6 +93,14 @@ cd App && xcodegen generate
 open SnoregaNidra.xcodeproj    # run the SnoregaNidra scheme on a device
 ```
 
+`xcodegen` is a macOS-only binary, so on a Linux checkout (or when driving a
+remote `xcodebuild`) generate the same project with the bundled script
+instead — it mirrors `App/project.yml`, so edit both together:
+
+```bash
+python3 scripts/gen-xcodeproj.py
+```
+
 Nightly ritual: plug the phone in, place it face-down on the mattress near
 your chest, start the session. The screen dims itself; the app stays
 foreground all night (standard for sensor-based sleep apps — iOS suspends
