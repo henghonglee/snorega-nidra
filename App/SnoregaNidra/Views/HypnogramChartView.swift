@@ -1,10 +1,12 @@
 import SnoregaNidraKit
 import SwiftUI
 
-/// Watercolor hypnogram: a flowing band whose height follows sleep depth
+/// Watercolor hypnogram: a stepped band whose height follows sleep depth
 /// (awake high, deep low), with snore ticks along the bottom.
 struct HypnogramChartView: View {
     let report: SleepSessionReport
+    var showsStageLabels = true
+    var showsStageGuides = false
 
     var body: some View {
         Canvas { canvas, size in
@@ -24,22 +26,38 @@ struct HypnogramChartView: View {
                 }
             }
 
-            // Depth line with smoothed steps.
+            if showsStageGuides {
+                for stage in [SleepStage.awake, .light, .deep] {
+                    var guide = Path()
+                    guide.move(to: CGPoint(x: 0, y: y(stage)))
+                    guide.addLine(to: CGPoint(x: size.width, y: y(stage)))
+                    canvas.stroke(
+                        guide,
+                        with: .color(Theme.periwinkle.opacity(0.2)),
+                        style: StrokeStyle(lineWidth: 0.5, dash: [3, 4]))
+                }
+            }
+
+            // Each stage run gets a flat plateau and a square vertical riser.
+            // Preserve at least 2.5pt per run when the chart is wide enough so
+            // even a single 30-second epoch remains visible.
             var path = Path()
             path.move(to: CGPoint(x: 0, y: y(first.stage)))
-            for (index, entry) in report.hypnogram.enumerated() {
-                let xPos = x(entry.start)
+            let plateauFloor = min(2.5, size.width / CGFloat(max(report.hypnogram.count, 1)))
+            var previousX: CGFloat = 0
+            var previousY = y(first.stage)
+            for index in report.hypnogram.indices.dropFirst() {
+                let entry = report.hypnogram[index]
+                let remainingRuns = report.hypnogram.count - index
+                let latestX = size.width - CGFloat(remainingRuns) * plateauFloor
+                let xPos = min(max(x(entry.start), previousX + plateauFloor), latestX)
                 let yPos = y(entry.stage)
-                if index > 0 {
-                    let previous = report.hypnogram[index - 1]
-                    path.addCurve(
-                        to: CGPoint(x: xPos, y: yPos),
-                        control1: CGPoint(x: xPos - 8, y: y(previous.stage)),
-                        control2: CGPoint(x: xPos - 8, y: yPos))
-                }
+                path.addLine(to: CGPoint(x: xPos, y: previousY))
                 path.addLine(to: CGPoint(x: xPos, y: yPos))
+                previousX = xPos
+                previousY = yPos
             }
-            path.addLine(to: CGPoint(x: size.width, y: y(report.hypnogram.last!.stage)))
+            path.addLine(to: CGPoint(x: size.width, y: previousY))
 
             // Filled wash below the line.
             var fill = path
@@ -52,7 +70,10 @@ struct HypnogramChartView: View {
                     Gradient(colors: [Theme.periwinkle.opacity(0.45), Theme.indigo.opacity(0.1)]),
                     startPoint: .zero,
                     endPoint: CGPoint(x: 0, y: size.height)))
-            canvas.stroke(path, with: .color(Theme.lavender), style: StrokeStyle(lineWidth: 2.5, lineCap: .round))
+            canvas.stroke(
+                path,
+                with: .color(Theme.lavender),
+                style: StrokeStyle(lineWidth: 2.5, lineCap: .butt, lineJoin: .miter))
 
             // Snore ticks.
             for event in report.snoreEvents {
@@ -63,13 +84,15 @@ struct HypnogramChartView: View {
             }
         }
         .overlay(alignment: .topLeading) {
-            VStack(alignment: .leading, spacing: 26) {
-                Text("awake").font(.caption2).foregroundStyle(Theme.mist.opacity(0.7))
-                Text("light").font(.caption2).foregroundStyle(Theme.mist.opacity(0.7))
-                Text("deep").font(.caption2).foregroundStyle(Theme.mist.opacity(0.7))
+            if showsStageLabels {
+                VStack(alignment: .leading, spacing: 26) {
+                    Text("awake").font(.caption2).foregroundStyle(Theme.mist.opacity(0.7))
+                    Text("light").font(.caption2).foregroundStyle(Theme.mist.opacity(0.7))
+                    Text("deep").font(.caption2).foregroundStyle(Theme.mist.opacity(0.7))
+                }
+                .padding(.leading, 4)
+                .padding(.top, 6)
             }
-            .padding(.leading, 4)
-            .padding(.top, 6)
         }
     }
 }
