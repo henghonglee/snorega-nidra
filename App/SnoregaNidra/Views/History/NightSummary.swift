@@ -84,10 +84,10 @@ struct NightSummary: Identifiable {
     var wakeReasonLabel: String? {
         guard let wakeReason else { return nil }
         switch wakeReason {
-        case .lightSleepInWindow: "woken gently in light sleep"
-        case .windowDeadline: "woken at the window's edge"
-        case .batteryCritical: "battery alarm"
-        case .userAbort: "session ended early"
+        case .lightSleepInWindow: return "woken gently in light sleep"
+        case .windowDeadline: return "woken at the window's edge"
+        case .batteryCritical: return "battery alarm"
+        case .userAbort: return "session ended early"
         }
     }
 }
