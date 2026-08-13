@@ -42,14 +42,25 @@ struct HomeView: View {
                 }
                 .accessibilityIdentifier("beginNight")
 
-                Button {
-                    model.route = .history
-                } label: {
-                    Text("past nights")
-                        .font(Theme.bodyFont)
-                        .foregroundStyle(Theme.periwinkle)
+                HStack(spacing: 28) {
+                    Button {
+                        model.route = .snoreAnalytics
+                    } label: {
+                        Label("snore insights", systemImage: "waveform.path.ecg")
+                            .font(Theme.bodyFont)
+                            .foregroundStyle(Theme.dawnRose)
+                    }
+                    .accessibilityIdentifier("snoreInsights")
+
+                    Button {
+                        model.route = .history
+                    } label: {
+                        Label("past nights", systemImage: "moon.stars")
+                            .font(Theme.bodyFont)
+                            .foregroundStyle(Theme.periwinkle)
+                    }
+                    .accessibilityIdentifier("pastNights")
                 }
-                .accessibilityIdentifier("pastNights")
                 .padding(.bottom, 24)
             }
         }

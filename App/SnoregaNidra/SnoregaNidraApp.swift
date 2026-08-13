@@ -29,6 +29,8 @@ struct RootView: View {
                 SessionView()
             case .history:
                 HistoryView()
+            case .snoreAnalytics:
+                SnoreAnalyticsView()
             }
         }
         .animation(.easeInOut(duration: 0.8), value: model.route)

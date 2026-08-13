@@ -62,7 +62,14 @@ struct HistoryView: View {
                 .foregroundStyle(Theme.moonlight)
                 .accessibilityIdentifier("historyTitle")
             Spacer()
-            Color.clear.frame(width: 24, height: 32)
+            Button {
+                model.route = .snoreAnalytics
+            } label: {
+                Image(systemName: "waveform.path.ecg")
+                    .foregroundStyle(Theme.dawnRose)
+                    .frame(width: 24, height: 32)
+            }
+            .accessibilityIdentifier("historySnoreInsights")
         }
         .padding(.horizontal, 20)
         .padding(.vertical, 10)

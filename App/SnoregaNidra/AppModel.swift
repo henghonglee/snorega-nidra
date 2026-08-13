@@ -3,7 +3,7 @@ import SnoregaNidraKit
 import SwiftUI
 
 enum Route: Hashable {
-    case home, setup, session, history
+    case home, setup, session, history, snoreAnalytics
 }
 
 enum NidraSource: String, CaseIterable, Identifiable {
