@@ -5,6 +5,23 @@ import XCTest
 /// setup → nidra → monitoring → wake → morning summary.
 final class SmokeTests: XCTestCase {
     @MainActor
+    func testSnoreAnalyticsEntryPoint() throws {
+        let app = XCUIApplication()
+        app.launch()
+
+        let insights = app.buttons["snoreInsights"]
+        XCTAssertTrue(insights.waitForExistence(timeout: 10), "home screen should show snore insights")
+        insights.tap()
+
+        XCTAssertTrue(
+            app.staticTexts["snoreAnalyticsTitle"].waitForExistence(timeout: 5),
+            "snore analytics should open from home")
+
+        app.buttons["snoreAnalyticsBack"].tap()
+        XCTAssertTrue(insights.waitForExistence(timeout: 5), "back should return home")
+    }
+
+    @MainActor
     func testFullNightPhaseWalk() throws {
         let app = XCUIApplication()
         app.launchArguments = ["-simulatedNight"]
