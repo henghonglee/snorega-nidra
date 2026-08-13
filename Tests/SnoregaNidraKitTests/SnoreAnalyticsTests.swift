@@ -62,6 +62,39 @@ import Testing
         #expect(digest.mostActivePeriod == nil)
     }
 
+    @Test func placesSnoringThatPrecedesDetectedOnset() {
+        let start = Date(timeIntervalSinceReferenceDate: 4_000_000)
+        var report = makeReport(
+            start: start,
+            events: [SnoreEvent(
+                start: start.addingTimeInterval(60),
+                end: start.addingTimeInterval(180),
+                peakScore: 0.8)])
+        report.sleepOnset = start.addingTimeInterval(10 * 60)
+
+        let night = SnoreNightInsight(report: report)
+
+        #expect(night.snoreDuration == 120)
+        #expect(night.earlyDuration == 120)
+        #expect(night.middleDuration == 0)
+        #expect(night.lateDuration == 0)
+    }
+
+    @Test func observedEventBoundsSurviveInconsistentWakeTime() {
+        let start = Date(timeIntervalSinceReferenceDate: 5_000_000)
+        var report = makeReport(
+            start: start,
+            events: [SnoreEvent(
+                start: start.addingTimeInterval(60),
+                end: start.addingTimeInterval(180),
+                peakScore: 0.8)])
+        report.wakeTime = start.addingTimeInterval(30)
+
+        let night = SnoreNightInsight(report: report)
+
+        #expect(night.earlyDuration + night.middleDuration + night.lateDuration == 120)
+    }
+
     private func makeReport(start: Date, events: [SnoreEvent]) -> SleepSessionReport {
         SleepSessionReport(
             startedAt: start,

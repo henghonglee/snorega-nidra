@@ -22,7 +22,6 @@ struct SnoreAnalyticsView: View {
                 }
             }
         }
-        .accessibilityIdentifier("snoreAnalytics")
     }
 
     private var header: some View {
@@ -222,7 +221,7 @@ struct SnoreAnalyticsView: View {
 
     private var timingCard: some View {
         VStack(alignment: .leading, spacing: 14) {
-            sectionHeading("when it surfaced", detail: "across the sleep window")
+            sectionHeading("when it surfaced", detail: "across the recorded night")
 
             if digest.totalPeriodDuration > 0 {
                 ForEach(SnorePeriod.allCases, id: \.self) { period in

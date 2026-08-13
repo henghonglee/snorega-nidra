@@ -27,8 +27,13 @@ public struct SnoreNightInsight: Sendable, Equatable {
         episodeCount = events.count
         longestEpisodeDuration = events.map(\.duration).max() ?? 0
 
-        let windowStart = report.sleepOnset ?? report.startedAt
-        let windowDuration = max(0, report.wakeTime.timeIntervalSince(windowStart))
+        // Snoring can be detected before the stillness model confirms onset,
+        // so timing uses the full recorded night rather than dropping those events.
+        let windowStart = report.startedAt
+        // Favor observed event bounds if a compressed/imported report has an
+        // inconsistent wall-clock wake time.
+        let windowEnd = max(report.wakeTime, events.map(\.end).max() ?? report.wakeTime)
+        let windowDuration = max(0, windowEnd.timeIntervalSince(windowStart))
         guard windowDuration > 0 else {
             earlyDuration = 0
             middleDuration = 0
@@ -40,7 +45,7 @@ public struct SnoreNightInsight: Sendable, Equatable {
         let secondBoundary = windowStart.addingTimeInterval(windowDuration * 2 / 3)
         earlyDuration = Self.overlap(of: events, from: windowStart, to: firstBoundary)
         middleDuration = Self.overlap(of: events, from: firstBoundary, to: secondBoundary)
-        lateDuration = Self.overlap(of: events, from: secondBoundary, to: report.wakeTime)
+        lateDuration = Self.overlap(of: events, from: secondBoundary, to: windowEnd)
     }
 
     /// Fraction of estimated asleep time spent snoring, when sleep was detected.
