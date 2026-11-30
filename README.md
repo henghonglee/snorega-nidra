@@ -25,6 +25,21 @@ right moment** — all wrapped in a calm watercolor sea of blues and purples.
    history (SwiftData) and exported to **Apple Health** as sleep-analysis
    samples (inBed / asleepCore / asleepDeep / awake).
 
+## History & insights
+
+- **Past nights** — a trends header sums up your last 14 nights (score
+  sparkline, average score, time asleep and snoring, and the change vs the
+  14 nights before). Below it, nights are grouped by month with each month's
+  average score, one score-ring card per night. Tap a card for the full
+  hypnogram and sleep-stage mix; swipe (or use the detail view) to delete.
+- **Snore insights** — reachable from Home and History: average snoring per
+  night and its change vs the prior 7 nights, episodes per night and per
+  asleep hour, snore-free nights, longest episode, a nightly snore-share
+  trend, and when in the night snoring tends to surface (early / middle /
+  late).
+
+All of it is computed on-device from your saved nights.
+
 Safety nets: local **fail-safe notifications** are scheduled at the deadline
 the moment a session starts (cancelled when the in-app wake plays), and a
 **battery alarm** wakes you to plug in if the charge drops below 7 % unplugged.
@@ -35,13 +50,14 @@ the moment a session starts (cancelled when the in-app wake plays), and a
 SnoregaNidraKit (Swift package — zero UIKit/HealthKit imports)
   SensorEpoch ──► SleepSessionEngine ──► [EngineCommand]
                     │  OnsetDetector · StageClassifier · SnoreDetector
-                    │  WakeScheduler · BatteryGuard · SleepScore
+                    │  WakeScheduler · BatteryGuard · SleepScore · SnoreAnalytics
                     └─ HealthKitMapping (pure) · Simulation (DSL + simulator)
 
 App (SwiftUI shell)
   LiveEpochAggregator (mic + CoreMotion + battery → epochs)
   SessionRunner (executes commands: audio, haptics, notifications, HealthKit)
-  Watercolor UI (wave dial, nidra player, night monitor, wake, summary)
+  Watercolor UI (wave dial, nidra player, night monitor, wake, summary,
+                 history, snore insights)
 ```
 
 The engine is **pull-based**: it owns no clocks and no sensors. The app feeds
@@ -68,7 +84,7 @@ wake-window contract, battery alarms, HealthKit sample boundaries, and a
 **golden ASCII hypnogram** that pins the staging algorithm.
 
 ```bash
-./scripts/test.sh        # 49 tests — works with Command Line Tools alone
+./scripts/test.sh        # 54 tests — works with Command Line Tools alone
 swift run nidra-sim      # watch three full nights play out in your terminal
 ```
 
@@ -80,7 +96,7 @@ The app itself has a UI smoke test that walks all phases in ~40 s using the
 `-simulatedNight` launch argument (scripted sensors, compressed time):
 
 ```bash
-cd App && xcodegen generate
+cd App && xcodegen generate    # or, from the repo root: python3 scripts/gen-xcodeproj.py && cd App
 xcodebuild -project SnoregaNidra.xcodeproj -scheme SnoregaNidra \
   -destination 'platform=iOS Simulator,name=iPhone 17' test
 ```
