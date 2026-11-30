@@ -25,6 +25,10 @@ right moment** — all wrapped in a calm watercolor sea of blues and purples.
    history (SwiftData) and exported to **Apple Health** as sleep-analysis
    samples (inBed / asleepCore / asleepDeep / awake).
 
+Safety nets: local **fail-safe notifications** are scheduled at the deadline
+the moment a session starts (cancelled when the in-app wake plays), and a
+**battery alarm** wakes you to plug in if the charge drops below 7 % unplugged.
+
 ## History & insights
 
 - **Past nights** — a trends header sums up your last 14 nights (score
@@ -39,10 +43,6 @@ right moment** — all wrapped in a calm watercolor sea of blues and purples.
   late).
 
 All of it is computed on-device from your saved nights.
-
-Safety nets: local **fail-safe notifications** are scheduled at the deadline
-the moment a session starts (cancelled when the in-app wake plays), and a
-**battery alarm** wakes you to plug in if the charge drops below 7 % unplugged.
 
 ## Architecture
 
