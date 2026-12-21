@@ -51,7 +51,7 @@ private func hypnogram(_ stages: [(SleepStage, minutes: Double)]) -> [HypnogramE
     }
 
     @Test func scoreIsAlwaysInRange() {
-        let entries = hypnogram([(.deep, 60 * 12)])
+        let entries = hypnogram([(.deep, 60.0 * 12)])
         let score = SleepScore.compute(
             hypnogram: entries, snoreEvents: [], onset: onset,
             wake: onset.addingTimeInterval(12 * 3600))
