@@ -21,7 +21,7 @@ struct SessionSetupView: View {
                 }
                 .padding(.horizontal, 24)
 
-                Text("Tonight's practice")
+                Text("Tonight's Practice")
                     .font(Theme.titleFont)
                     .foregroundStyle(Theme.moonlight)
 
