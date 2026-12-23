@@ -1,0 +1,559 @@
+// !$*UTF8*$!
+{
+	archiveVersion = 1;
+	classes = {
+	};
+	objectVersion = 56;
+	objects = {
+
+/* Begin PBXBuildFile section */
+		17CEDCE3BAD36AB7F2527A64 /* AppModel.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3B6F2351093ED3B89EB3AFC8; };
+		0A57A2D7912810CB5D445837 /* NidraNarrator.swift in Sources */ = {isa = PBXBuildFile; fileRef = F066F4B4997DB3970E93B342; };
+		DD84D536CE9FC931729DE050 /* NidraScript.swift in Sources */ = {isa = PBXBuildFile; fileRef = FDCFDFC4515318966095CD64; };
+		448E0E3C1FA3608D397D1CF2 /* WavePlayer.swift in Sources */ = {isa = PBXBuildFile; fileRef = D3F80C8B402C2812647B5556; };
+		56B132C9A63406378CE29311 /* AudioFeatureTap.swift in Sources */ = {isa = PBXBuildFile; fileRef = 32A8D82E163853D43CF1ECB9; };
+		9459237EC2C1DF8153E486D4 /* LiveEpochAggregator.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D4E23F6BC8DDA2D31B71D14; };
+		7BA4341A7CDD7D029DFCC5EE /* SnoreClassifier.swift in Sources */ = {isa = PBXBuildFile; fileRef = F05C136C854B14EC1CFF85E3; };
+		B7B5E182D2EFEF378F477B85 /* HealthKitExporter.swift in Sources */ = {isa = PBXBuildFile; fileRef = 5E1A5574AC48959EE789F073; };
+		36C467DBC4826B35EB27486E /* NotificationFailsafe.swift in Sources */ = {isa = PBXBuildFile; fileRef = B12943ABCB99D6AFD856D57C; };
+		88ACED9ACFE309F9978C9A22 /* SessionRunner.swift in Sources */ = {isa = PBXBuildFile; fileRef = B8AA49F6D782B9FA007E8182; };
+		CD56BE87F0E29330ACD399A1 /* SnoregaNidraApp.swift in Sources */ = {isa = PBXBuildFile; fileRef = 4AB0DB76CB58D6FD40722765; };
+		473DEF40196DAA56756971ED /* SessionStore.swift in Sources */ = {isa = PBXBuildFile; fileRef = C32852BC733D760D8B1B5766; };
+		2969552CDD6FB3CEDB874FB9 /* WatercolorTheme.swift in Sources */ = {isa = PBXBuildFile; fileRef = CCAD471CC7E5A85493E78419; };
+		E75BE2DC5F8C983C5806BB06 /* WaveBackground.swift in Sources */ = {isa = PBXBuildFile; fileRef = 92FE381110EC2634DAAB986E; };
+		88679490FA23F9034D8CCEBD /* HistoryDigest.swift in Sources */ = {isa = PBXBuildFile; fileRef = A45A169E0482E68ED1937E5E; };
+		AA10AD837E3E2F5C77710353 /* HistoryEmptyState.swift in Sources */ = {isa = PBXBuildFile; fileRef = FCF1AEEE68ABE74220ED74EB; };
+		C193B9472979D2BDAF228C2C /* HistoryTrendsHeader.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3D2F3943FA5D6E26BF05D56C; };
+		7676C6608E1033FC14064D9D /* NightCardView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3F8BEDC8D51DA6B29D2E9E5B; };
+		C2E042CFCD5AACFD30687157 /* NightDetailView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 573FC745FD422BA64718BA89; };
+		1041F83C1145944BEEE4846F /* NightSummary.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1489F25434BC810D56CDC102; };
+		5835ABEBA5306EA1842210E8 /* HistoryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A39A4587C27AAB6998217A93; };
+		0C19288E773990E36316E6C8 /* HomeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 6D80F95B1A6B2EE4D681682C; };
+		F6F3C9137856475140D69FB0 /* HypnogramChartView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 9593B2204DF6B6BCEBC3C03E; };
+		3BD7EC4C9716DEDE8C1DFC67 /* MorningSummaryView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 1EB60C12240E185CBB6F7A68; };
+		1B575EA3F98D0C668C721D24 /* NidraPlayerView.swift in Sources */ = {isa = PBXBuildFile; fileRef = EF9893B4BB6C1156E4F77121; };
+		BF1A6E488423C9AD1E591CF5 /* NightMonitorView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 2951C81122A914D3A5A8FF2C; };
+		7571C1EDAD67836688D21EFA /* SessionSetupView.swift in Sources */ = {isa = PBXBuildFile; fileRef = AB392381D7D1139D0A5CCBF8; };
+		91889D9C35A30150BEF744FD /* SessionView.swift in Sources */ = {isa = PBXBuildFile; fileRef = BE694F6C4B54429CCC233A79; };
+		1A218C9441628B4F8A30A0CF /* SnoreAnalyticsView.swift in Sources */ = {isa = PBXBuildFile; fileRef = A6ECCEE992CFD89B871FE811; };
+		D718BC3E0FD5B3ACEE770251 /* WakeDialView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C76DEA4053855BF2562AE98A; };
+		D76596B934E9204B4B806F12 /* WakeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = 56124AC2835652EE70E64491; };
+		DB86D4ED1F8AC656327FD87D /* YouTubeView.swift in Sources */ = {isa = PBXBuildFile; fileRef = C42FED660D42C1A5C3DDE009; };
+		F2625D2C76D84A7F9BC39689 /* SmokeTests.swift in Sources */ = {isa = PBXBuildFile; fileRef = 3CC3C827DD423C082EA4AAB4; };
+		BBAAB1C7891A58747282F239 /* SnoregaNidraKit in Frameworks */ = {isa = PBXBuildFile; productRef = 926B75B91E9D9A164B91DA50; };
+/* End PBXBuildFile section */
+
+/* Begin PBXContainerItemProxy section */
+		4F439AC6C3CAD0FD85E925B0 /* PBXContainerItemProxy */ = {
+			isa = PBXContainerItemProxy;
+			containerPortal = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+			proxyType = 1;
+			remoteGlobalIDString = 35C713BE573CD0797BF5AC1E;
+			remoteInfo = SnoregaNidra;
+		};
+/* End PBXContainerItemProxy section */
+
+/* Begin PBXFileReference section */
+		3B6F2351093ED3B89EB3AFC8 /* AppModel.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AppModel.swift; sourceTree = "<group>"; };
+		F066F4B4997DB3970E93B342 /* NidraNarrator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NidraNarrator.swift; sourceTree = "<group>"; };
+		FDCFDFC4515318966095CD64 /* NidraScript.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NidraScript.swift; sourceTree = "<group>"; };
+		D3F80C8B402C2812647B5556 /* WavePlayer.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WavePlayer.swift; sourceTree = "<group>"; };
+		EECF2A9FAB1E5BA5536A2123 /* Info.plist */ = {isa = PBXFileReference; lastKnownFileType = text.plist.xml; path = Info.plist; sourceTree = "<group>"; };
+		32A8D82E163853D43CF1ECB9 /* AudioFeatureTap.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = AudioFeatureTap.swift; sourceTree = "<group>"; };
+		6D4E23F6BC8DDA2D31B71D14 /* LiveEpochAggregator.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = LiveEpochAggregator.swift; sourceTree = "<group>"; };
+		F05C136C854B14EC1CFF85E3 /* SnoreClassifier.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnoreClassifier.swift; sourceTree = "<group>"; };
+		5E1A5574AC48959EE789F073 /* HealthKitExporter.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HealthKitExporter.swift; sourceTree = "<group>"; };
+		B12943ABCB99D6AFD856D57C /* NotificationFailsafe.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NotificationFailsafe.swift; sourceTree = "<group>"; };
+		B8AA49F6D782B9FA007E8182 /* SessionRunner.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionRunner.swift; sourceTree = "<group>"; };
+		5AC8DDA4F04843C19B47167C /* SnoregaNidra.entitlements */ = {isa = PBXFileReference; lastKnownFileType = text.plist.entitlements; path = SnoregaNidra.entitlements; sourceTree = "<group>"; };
+		4AB0DB76CB58D6FD40722765 /* SnoregaNidraApp.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnoregaNidraApp.swift; sourceTree = "<group>"; };
+		C32852BC733D760D8B1B5766 /* SessionStore.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionStore.swift; sourceTree = "<group>"; };
+		CCAD471CC7E5A85493E78419 /* WatercolorTheme.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WatercolorTheme.swift; sourceTree = "<group>"; };
+		92FE381110EC2634DAAB986E /* WaveBackground.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WaveBackground.swift; sourceTree = "<group>"; };
+		A45A169E0482E68ED1937E5E /* HistoryDigest.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryDigest.swift; sourceTree = "<group>"; };
+		FCF1AEEE68ABE74220ED74EB /* HistoryEmptyState.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryEmptyState.swift; sourceTree = "<group>"; };
+		3D2F3943FA5D6E26BF05D56C /* HistoryTrendsHeader.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryTrendsHeader.swift; sourceTree = "<group>"; };
+		3F8BEDC8D51DA6B29D2E9E5B /* NightCardView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightCardView.swift; sourceTree = "<group>"; };
+		573FC745FD422BA64718BA89 /* NightDetailView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightDetailView.swift; sourceTree = "<group>"; };
+		1489F25434BC810D56CDC102 /* NightSummary.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightSummary.swift; sourceTree = "<group>"; };
+		A39A4587C27AAB6998217A93 /* HistoryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HistoryView.swift; sourceTree = "<group>"; };
+		6D80F95B1A6B2EE4D681682C /* HomeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HomeView.swift; sourceTree = "<group>"; };
+		9593B2204DF6B6BCEBC3C03E /* HypnogramChartView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = HypnogramChartView.swift; sourceTree = "<group>"; };
+		1EB60C12240E185CBB6F7A68 /* MorningSummaryView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = MorningSummaryView.swift; sourceTree = "<group>"; };
+		EF9893B4BB6C1156E4F77121 /* NidraPlayerView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NidraPlayerView.swift; sourceTree = "<group>"; };
+		2951C81122A914D3A5A8FF2C /* NightMonitorView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = NightMonitorView.swift; sourceTree = "<group>"; };
+		AB392381D7D1139D0A5CCBF8 /* SessionSetupView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionSetupView.swift; sourceTree = "<group>"; };
+		BE694F6C4B54429CCC233A79 /* SessionView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SessionView.swift; sourceTree = "<group>"; };
+		A6ECCEE992CFD89B871FE811 /* SnoreAnalyticsView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SnoreAnalyticsView.swift; sourceTree = "<group>"; };
+		C76DEA4053855BF2562AE98A /* WakeDialView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeDialView.swift; sourceTree = "<group>"; };
+		56124AC2835652EE70E64491 /* WakeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = WakeView.swift; sourceTree = "<group>"; };
+		C42FED660D42C1A5C3DDE009 /* YouTubeView.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = YouTubeView.swift; sourceTree = "<group>"; };
+		3CC3C827DD423C082EA4AAB4 /* SmokeTests.swift */ = {isa = PBXFileReference; lastKnownFileType = sourcecode.swift; path = SmokeTests.swift; sourceTree = "<group>"; };
+		A77AA73A6F41B48CC5423AF4 /* SnoregaNidra.app */ = {isa = PBXFileReference; explicitFileType = wrapper.application; includeInIndex = 0; path = SnoregaNidra.app; sourceTree = BUILT_PRODUCTS_DIR; };
+		288C8B4E58EA1C52928CAA88 /* SnoregaNidraUITests.xctest */ = {isa = PBXFileReference; explicitFileType = wrapper.cfbundle; includeInIndex = 0; path = SnoregaNidraUITests.xctest; sourceTree = BUILT_PRODUCTS_DIR; };
+/* End PBXFileReference section */
+
+/* Begin PBXFrameworksBuildPhase section */
+		E20BB829E88EB4F3CD81C696 /* Frameworks */ = {
+			isa = PBXFrameworksBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				BBAAB1C7891A58747282F239 /* SnoregaNidraKit in Frameworks */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXFrameworksBuildPhase section */
+
+/* Begin PBXGroup section */
+		2B731CEFC6751AAE0EC69B98 = {
+			isa = PBXGroup;
+			children = (
+				80F47F6E841089DA0FCA9E5B /* SnoregaNidra */,
+				E8A85060F520A9BC66DEC349 /* SnoregaNidraUITests */,
+				0A2C978E52A76F0AA9F68BB5 /* Products */,
+			);
+			sourceTree = "<group>";
+		};
+		0A2C978E52A76F0AA9F68BB5 /* Products */ = {
+			isa = PBXGroup;
+			children = (
+				A77AA73A6F41B48CC5423AF4 /* SnoregaNidra.app */,
+				288C8B4E58EA1C52928CAA88 /* SnoregaNidraUITests.xctest */,
+			);
+			name = Products;
+			sourceTree = "<group>";
+		};
+		80F47F6E841089DA0FCA9E5B /* SnoregaNidra */ = {
+			isa = PBXGroup;
+			children = (
+				3B6F2351093ED3B89EB3AFC8 /* AppModel.swift */,
+				7E56AB54B30C25FA3470CF90 /* Audio */,
+				EECF2A9FAB1E5BA5536A2123 /* Info.plist */,
+				DE9A0657C5C88EA44A344DD6 /* Sensing */,
+				922CB320EAA09DD27C5F0500 /* Services */,
+				5AC8DDA4F04843C19B47167C /* SnoregaNidra.entitlements */,
+				4AB0DB76CB58D6FD40722765 /* SnoregaNidraApp.swift */,
+				13C011B11362BE8D66811BA6 /* Storage */,
+				9BF50D72145F114A409776FF /* Theme */,
+				1A8EEC2D00442D975F16FCFC /* Views */,
+			);
+			path = SnoregaNidra;
+			sourceTree = "<group>";
+		};
+		7E56AB54B30C25FA3470CF90 /* Audio */ = {
+			isa = PBXGroup;
+			children = (
+				F066F4B4997DB3970E93B342 /* NidraNarrator.swift */,
+				FDCFDFC4515318966095CD64 /* NidraScript.swift */,
+				D3F80C8B402C2812647B5556 /* WavePlayer.swift */,
+			);
+			path = Audio;
+			sourceTree = "<group>";
+		};
+		DE9A0657C5C88EA44A344DD6 /* Sensing */ = {
+			isa = PBXGroup;
+			children = (
+				32A8D82E163853D43CF1ECB9 /* AudioFeatureTap.swift */,
+				6D4E23F6BC8DDA2D31B71D14 /* LiveEpochAggregator.swift */,
+				F05C136C854B14EC1CFF85E3 /* SnoreClassifier.swift */,
+			);
+			path = Sensing;
+			sourceTree = "<group>";
+		};
+		922CB320EAA09DD27C5F0500 /* Services */ = {
+			isa = PBXGroup;
+			children = (
+				5E1A5574AC48959EE789F073 /* HealthKitExporter.swift */,
+				B12943ABCB99D6AFD856D57C /* NotificationFailsafe.swift */,
+				B8AA49F6D782B9FA007E8182 /* SessionRunner.swift */,
+			);
+			path = Services;
+			sourceTree = "<group>";
+		};
+		13C011B11362BE8D66811BA6 /* Storage */ = {
+			isa = PBXGroup;
+			children = (
+				C32852BC733D760D8B1B5766 /* SessionStore.swift */,
+			);
+			path = Storage;
+			sourceTree = "<group>";
+		};
+		9BF50D72145F114A409776FF /* Theme */ = {
+			isa = PBXGroup;
+			children = (
+				CCAD471CC7E5A85493E78419 /* WatercolorTheme.swift */,
+				92FE381110EC2634DAAB986E /* WaveBackground.swift */,
+			);
+			path = Theme;
+			sourceTree = "<group>";
+		};
+		1A8EEC2D00442D975F16FCFC /* Views */ = {
+			isa = PBXGroup;
+			children = (
+				56AD1FE0515D858B450A4BF4 /* History */,
+				A39A4587C27AAB6998217A93 /* HistoryView.swift */,
+				6D80F95B1A6B2EE4D681682C /* HomeView.swift */,
+				9593B2204DF6B6BCEBC3C03E /* HypnogramChartView.swift */,
+				1EB60C12240E185CBB6F7A68 /* MorningSummaryView.swift */,
+				EF9893B4BB6C1156E4F77121 /* NidraPlayerView.swift */,
+				2951C81122A914D3A5A8FF2C /* NightMonitorView.swift */,
+				AB392381D7D1139D0A5CCBF8 /* SessionSetupView.swift */,
+				BE694F6C4B54429CCC233A79 /* SessionView.swift */,
+				A6ECCEE992CFD89B871FE811 /* SnoreAnalyticsView.swift */,
+				C76DEA4053855BF2562AE98A /* WakeDialView.swift */,
+				56124AC2835652EE70E64491 /* WakeView.swift */,
+				C42FED660D42C1A5C3DDE009 /* YouTubeView.swift */,
+			);
+			path = Views;
+			sourceTree = "<group>";
+		};
+		56AD1FE0515D858B450A4BF4 /* History */ = {
+			isa = PBXGroup;
+			children = (
+				A45A169E0482E68ED1937E5E /* HistoryDigest.swift */,
+				FCF1AEEE68ABE74220ED74EB /* HistoryEmptyState.swift */,
+				3D2F3943FA5D6E26BF05D56C /* HistoryTrendsHeader.swift */,
+				3F8BEDC8D51DA6B29D2E9E5B /* NightCardView.swift */,
+				573FC745FD422BA64718BA89 /* NightDetailView.swift */,
+				1489F25434BC810D56CDC102 /* NightSummary.swift */,
+			);
+			path = History;
+			sourceTree = "<group>";
+		};
+		E8A85060F520A9BC66DEC349 /* SnoregaNidraUITests */ = {
+			isa = PBXGroup;
+			children = (
+				3CC3C827DD423C082EA4AAB4 /* SmokeTests.swift */,
+			);
+			path = SnoregaNidraUITests;
+			sourceTree = "<group>";
+		};
+/* End PBXGroup section */
+
+/* Begin PBXNativeTarget section */
+		35C713BE573CD0797BF5AC1E /* SnoregaNidra */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 03F4855D3496DD0B94857ABF;
+			buildPhases = (
+				184A6130E404055F8F8DC367 /* Sources */,
+				E20BB829E88EB4F3CD81C696 /* Frameworks */,
+				B0359CD5BF9A53079A5841A4 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+			);
+			name = SnoregaNidra;
+			packageProductDependencies = (
+				926B75B91E9D9A164B91DA50 /* SnoregaNidraKit */,
+			);
+			productName = SnoregaNidra;
+			productReference = A77AA73A6F41B48CC5423AF4 /* SnoregaNidra.app */;
+			productType = "com.apple.product-type.application";
+		};
+		6D64DCD42FF8BE6D55E5D36A /* SnoregaNidraUITests */ = {
+			isa = PBXNativeTarget;
+			buildConfigurationList = 2D88B86EFBE3A995CF859786;
+			buildPhases = (
+				E96A25F20EA93E4AA0711C51 /* Sources */,
+				9D3CCB6D5603883DA5911559 /* Resources */,
+			);
+			buildRules = (
+			);
+			dependencies = (
+				77EC675812C1B260740AFBBE /* PBXTargetDependency */,
+			);
+			name = SnoregaNidraUITests;
+			productName = SnoregaNidraUITests;
+			productReference = 288C8B4E58EA1C52928CAA88 /* SnoregaNidraUITests.xctest */;
+			productType = "com.apple.product-type.bundle.ui-testing";
+		};
+/* End PBXNativeTarget section */
+
+/* Begin PBXProject section */
+		46F86FAA6BBF9AC94A7E4595 /* Project object */ = {
+			isa = PBXProject;
+			attributes = {
+				BuildIndependentTargetsInParallel = 1;
+				LastSwiftUpdateCheck = 1600;
+				LastUpgradeCheck = 1600;
+				TargetAttributes = {
+					35C713BE573CD0797BF5AC1E = {
+						CreatedOnToolsVersion = 16.0;
+					};
+					6D64DCD42FF8BE6D55E5D36A = {
+						CreatedOnToolsVersion = 16.0;
+						TestTargetID = 35C713BE573CD0797BF5AC1E;
+					};
+				};
+			};
+			buildConfigurationList = B61A476A5531CC175278BDCF;
+			compatibilityVersion = "Xcode 14.0";
+			developmentRegion = en;
+			hasScannedForEncodings = 0;
+			knownRegions = (
+				en,
+				Base,
+			);
+			mainGroup = 2B731CEFC6751AAE0EC69B98;
+			packageReferences = (
+				B35E0AF5159E93A496F0D0AF /* XCLocalSwiftPackageReference ".." */,
+			);
+			productRefGroup = 0A2C978E52A76F0AA9F68BB5 /* Products */;
+			projectDirPath = "";
+			projectRoot = "";
+			targets = (
+				35C713BE573CD0797BF5AC1E /* SnoregaNidra */,
+				6D64DCD42FF8BE6D55E5D36A /* SnoregaNidraUITests */,
+			);
+		};
+/* End PBXProject section */
+
+/* Begin PBXResourcesBuildPhase section */
+		B0359CD5BF9A53079A5841A4 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		9D3CCB6D5603883DA5911559 /* Resources */ = {
+			isa = PBXResourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXResourcesBuildPhase section */
+
+/* Begin PBXSourcesBuildPhase section */
+		184A6130E404055F8F8DC367 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				17CEDCE3BAD36AB7F2527A64 /* AppModel.swift in Sources */,
+				0A57A2D7912810CB5D445837 /* NidraNarrator.swift in Sources */,
+				DD84D536CE9FC931729DE050 /* NidraScript.swift in Sources */,
+				448E0E3C1FA3608D397D1CF2 /* WavePlayer.swift in Sources */,
+				56B132C9A63406378CE29311 /* AudioFeatureTap.swift in Sources */,
+				9459237EC2C1DF8153E486D4 /* LiveEpochAggregator.swift in Sources */,
+				7BA4341A7CDD7D029DFCC5EE /* SnoreClassifier.swift in Sources */,
+				B7B5E182D2EFEF378F477B85 /* HealthKitExporter.swift in Sources */,
+				36C467DBC4826B35EB27486E /* NotificationFailsafe.swift in Sources */,
+				88ACED9ACFE309F9978C9A22 /* SessionRunner.swift in Sources */,
+				CD56BE87F0E29330ACD399A1 /* SnoregaNidraApp.swift in Sources */,
+				473DEF40196DAA56756971ED /* SessionStore.swift in Sources */,
+				2969552CDD6FB3CEDB874FB9 /* WatercolorTheme.swift in Sources */,
+				E75BE2DC5F8C983C5806BB06 /* WaveBackground.swift in Sources */,
+				88679490FA23F9034D8CCEBD /* HistoryDigest.swift in Sources */,
+				AA10AD837E3E2F5C77710353 /* HistoryEmptyState.swift in Sources */,
+				C193B9472979D2BDAF228C2C /* HistoryTrendsHeader.swift in Sources */,
+				7676C6608E1033FC14064D9D /* NightCardView.swift in Sources */,
+				C2E042CFCD5AACFD30687157 /* NightDetailView.swift in Sources */,
+				1041F83C1145944BEEE4846F /* NightSummary.swift in Sources */,
+				5835ABEBA5306EA1842210E8 /* HistoryView.swift in Sources */,
+				0C19288E773990E36316E6C8 /* HomeView.swift in Sources */,
+				F6F3C9137856475140D69FB0 /* HypnogramChartView.swift in Sources */,
+				3BD7EC4C9716DEDE8C1DFC67 /* MorningSummaryView.swift in Sources */,
+				1B575EA3F98D0C668C721D24 /* NidraPlayerView.swift in Sources */,
+				BF1A6E488423C9AD1E591CF5 /* NightMonitorView.swift in Sources */,
+				7571C1EDAD67836688D21EFA /* SessionSetupView.swift in Sources */,
+				91889D9C35A30150BEF744FD /* SessionView.swift in Sources */,
+				1A218C9441628B4F8A30A0CF /* SnoreAnalyticsView.swift in Sources */,
+				D718BC3E0FD5B3ACEE770251 /* WakeDialView.swift in Sources */,
+				D76596B934E9204B4B806F12 /* WakeView.swift in Sources */,
+				DB86D4ED1F8AC656327FD87D /* YouTubeView.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+		E96A25F20EA93E4AA0711C51 /* Sources */ = {
+			isa = PBXSourcesBuildPhase;
+			buildActionMask = 2147483647;
+			files = (
+				F2625D2C76D84A7F9BC39689 /* SmokeTests.swift in Sources */,
+			);
+			runOnlyForDeploymentPostprocessing = 0;
+		};
+/* End PBXSourcesBuildPhase section */
+
+/* Begin PBXTargetDependency section */
+		77EC675812C1B260740AFBBE /* PBXTargetDependency */ = {
+			isa = PBXTargetDependency;
+			target = 35C713BE573CD0797BF5AC1E /* SnoregaNidra */;
+			targetProxy = 4F439AC6C3CAD0FD85E925B0 /* PBXContainerItemProxy */;
+		};
+/* End PBXTargetDependency section */
+
+/* Begin XCBuildConfiguration section */
+		80DB6ACE13380ADC3D86D6C5 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = dwarf;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				ENABLE_TESTABILITY = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				GCC_OPTIMIZATION_LEVEL = 0;
+				GCC_PREPROCESSOR_DEFINITIONS = (
+					"DEBUG=1",
+					"$(inherited)",
+				);
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = INCLUDE_SOURCE;
+				ONLY_ACTIVE_ARCH = YES;
+				SDKROOT = iphoneos;
+				SWIFT_ACTIVE_COMPILATION_CONDITIONS = "DEBUG $(inherited)";
+				SWIFT_OPTIMIZATION_LEVEL = "-Onone";
+				SWIFT_VERSION = 6.0;
+			};
+			name = Debug;
+		};
+		08723DE70035A45CE7E33CC1 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				ALWAYS_SEARCH_USER_PATHS = NO;
+				CLANG_ENABLE_MODULES = YES;
+				CLANG_ENABLE_OBJC_ARC = YES;
+				COPY_PHASE_STRIP = NO;
+				DEBUG_INFORMATION_FORMAT = "dwarf-with-dsym";
+				ENABLE_NS_ASSERTIONS = NO;
+				ENABLE_STRICT_OBJC_MSGSEND = YES;
+				GCC_C_LANGUAGE_STANDARD = gnu17;
+				IPHONEOS_DEPLOYMENT_TARGET = 17.0;
+				MTL_ENABLE_DEBUG_INFO = NO;
+				SDKROOT = iphoneos;
+				SWIFT_COMPILATION_MODE = wholemodule;
+				SWIFT_VERSION = 6.0;
+				VALIDATE_PRODUCT = YES;
+			};
+			name = Release;
+		};
+		93F5A6E480E7FC550877102F /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_ENTITLEMENTS = SnoregaNidra/SnoregaNidra.entitlements;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SnoregaNidra/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.henghonglee.snorega-nidra";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Debug;
+		};
+		25C278C3057766ACFD3B9A49 /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_ENTITLEMENTS = SnoregaNidra/SnoregaNidra.entitlements;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				ENABLE_PREVIEWS = YES;
+				GENERATE_INFOPLIST_FILE = NO;
+				INFOPLIST_FILE = SnoregaNidra/Info.plist;
+				LD_RUNPATH_SEARCH_PATHS = (
+					"$(inherited)",
+					"@executable_path/Frameworks",
+				);
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = "com.henghonglee.snorega-nidra";
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				SWIFT_EMIT_LOC_STRINGS = YES;
+				TARGETED_DEVICE_FAMILY = 1;
+			};
+			name = Release;
+		};
+		980AB7F12A1A881809082EA6 /* Debug */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.henghonglee.SnoregaNidraUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = SnoregaNidra;
+			};
+			name = Debug;
+		};
+		93C27723DF8D39407585113E /* Release */ = {
+			isa = XCBuildConfiguration;
+			buildSettings = {
+				CODE_SIGNING_ALLOWED = NO;
+				CODE_SIGNING_REQUIRED = NO;
+				CODE_SIGN_IDENTITY = "";
+				CURRENT_PROJECT_VERSION = 1;
+				GENERATE_INFOPLIST_FILE = YES;
+				MARKETING_VERSION = 1.0;
+				PRODUCT_BUNDLE_IDENTIFIER = com.henghonglee.SnoregaNidraUITests;
+				PRODUCT_NAME = "$(TARGET_NAME)";
+				TARGETED_DEVICE_FAMILY = 1;
+				TEST_TARGET_NAME = SnoregaNidra;
+			};
+			name = Release;
+		};
+/* End XCBuildConfiguration section */
+
+/* Begin XCConfigurationList section */
+		B61A476A5531CC175278BDCF /* Build configuration list for PBXProject "SnoregaNidra" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				80DB6ACE13380ADC3D86D6C5 /* Debug */,
+				08723DE70035A45CE7E33CC1 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		03F4855D3496DD0B94857ABF /* Build configuration list for PBXNativeTarget "SnoregaNidra" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				93F5A6E480E7FC550877102F /* Debug */,
+				25C278C3057766ACFD3B9A49 /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+		2D88B86EFBE3A995CF859786 /* Build configuration list for PBXNativeTarget "SnoregaNidraUITests" */ = {
+			isa = XCConfigurationList;
+			buildConfigurations = (
+				980AB7F12A1A881809082EA6 /* Debug */,
+				93C27723DF8D39407585113E /* Release */,
+			);
+			defaultConfigurationIsVisible = 0;
+			defaultConfigurationName = Release;
+		};
+/* End XCConfigurationList section */
+
+/* Begin XCLocalSwiftPackageReference section */
+		B35E0AF5159E93A496F0D0AF /* XCLocalSwiftPackageReference ".." */ = {
+			isa = XCLocalSwiftPackageReference;
+			relativePath = ..;
+		};
+/* End XCLocalSwiftPackageReference section */
+
+/* Begin XCSwiftPackageProductDependency section */
+		926B75B91E9D9A164B91DA50 /* SnoregaNidraKit */ = {
+			isa = XCSwiftPackageProductDependency;
+			productName = SnoregaNidraKit;
+		};
+/* End XCSwiftPackageProductDependency section */
+	};
+	rootObject = 46F86FAA6BBF9AC94A7E4595 /* Project object */;
+}
