@@ -69,6 +69,13 @@ struct SessionSetupView: View {
                 }
                 .padding(.horizontal, 28)
 
+                Toggle("Simulated night (no sensors)", isOn: $model.simulatedNight)
+                    .font(Theme.bodyFont)
+                    .foregroundStyle(Theme.mist)
+                    .tint(Theme.lavender)
+                    .padding(.horizontal, 36)
+                    .accessibilityIdentifier("simulatedNightToggle")
+
                 VStack(alignment: .leading, spacing: 10) {
                     Label("Plug in your phone", systemImage: "bolt.fill")
                     Label("Place it face-down on the mattress, near your chest", systemImage: "bed.double.fill")
