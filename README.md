@@ -80,7 +80,7 @@ The app itself has a UI smoke test that walks all phases in ~40 s using the
 `-simulatedNight` launch argument (scripted sensors, compressed time):
 
 ```bash
-cd App && xcodegen generate
+cd App
 xcodebuild -project SnoregaNidra.xcodeproj -scheme SnoregaNidra \
   -destination 'platform=iOS Simulator,name=iPhone 17' test
 ```
@@ -88,17 +88,17 @@ xcodebuild -project SnoregaNidra.xcodeproj -scheme SnoregaNidra \
 ## Running the app
 
 ```bash
-brew install xcodegen          # once
-cd App && xcodegen generate
-open SnoregaNidra.xcodeproj    # run the SnoregaNidra scheme on a device
+open App/SnoregaNidra.xcodeproj    # run the SnoregaNidra scheme on a device
 ```
 
-`xcodegen` is a macOS-only binary, so on a Linux checkout (or when driving a
-remote `xcodebuild`) generate the same project with the bundled script
-instead — it mirrors `App/project.yml`, so edit both together:
+`App/SnoregaNidra.xcodeproj` is committed, so no generation step is needed.
+It is the output of `scripts/gen-xcodeproj.py`, which mirrors `App/project.yml`.
+After you change targets, settings or add/remove source files, regenerate and
+commit the result (object ids are stable, so diffs stay small):
 
 ```bash
-python3 scripts/gen-xcodeproj.py
+python3 scripts/gen-xcodeproj.py   # works on Linux and macOS
+# or, on macOS: brew install xcodegen && (cd App && xcodegen generate)
 ```
 
 Nightly ritual: plug the phone in, place it face-down on the mattress near

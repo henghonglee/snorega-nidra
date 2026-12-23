@@ -2,5 +2,4 @@
 .swiftpm/
 DerivedData/
 xcuserdata/
-*.xcodeproj
 .DS_Store
