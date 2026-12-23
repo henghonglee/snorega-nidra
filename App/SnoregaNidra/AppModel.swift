@@ -39,7 +39,17 @@ final class AppModel {
 
     /// UI-test hook: `-simulatedNight` replaces live sensors with a scripted
     /// night that plays out in about a minute.
-    let simulatedNight = ProcessInfo.processInfo.arguments.contains("-simulatedNight")
+    /// Also enabled by the `simulatedNight` UserDefaults flag, the
+    /// `SIMULATED_NIGHT=1` environment variable, or the Setup screen toggle,
+    /// for installs that cannot pass launch arguments. Default stays live sensors.
+    var simulatedNight: Bool = {
+        let info = ProcessInfo.processInfo
+        return info.arguments.contains("-simulatedNight")
+            || UserDefaults.standard.bool(forKey: "simulatedNight")
+            || info.environment["SIMULATED_NIGHT"] == "1"
+    }() {
+        didSet { UserDefaults.standard.set(simulatedNight, forKey: "simulatedNight") }
+    }
 
     init() {
         let defaults = UserDefaults.standard
